@@ -1,0 +1,449 @@
+/* RESET E VARIÁVEIS - Baseado no logo WL DIESEL (Nova Paleta) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* FIX: Garante que não haja rolagem horizontal nem barras brancas laterais */
+html, body {
+    width: 100%;
+    overflow-x: hidden; 
+}
+
+
+:root {
+    /* NOVA PALETA DE CORES */
+    --primary-blue: #030A8C; /* Deep Navy Blue (Principal: Títulos, Fundo Contato) */
+    --secondary-blue: #27708C; /* Medium Blue (Secundário: CTAs em Seções) */
+    --accent-orange: #F23005; /* Vibrant Orange-Red (Destaque: CTAs Principais) */
+    --secondary-accent: #8C0E03; /* Dark Red-Brown (Reservado) */
+    
+    --text-color-dark: #0D0D0D; /* Very Dark Gray/Black (Texto principal) */
+    --text-color-light: #555; /* Texto secundário */
+    --bg-light: #f9f9f9; /* Fundo claro para seções */
+    --bg-dark: #0D0D0D; /* Fundo do Hero e Rodapé */
+}
+
+body { line-height: 1.6; color: var(--text-color-dark); background-color: white; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+h1 { font-size: 2.8rem; line-height: 1.2; }
+h2 { font-size: 2rem; margin-bottom: 40px; text-align: center; color: var(--primary-blue); }
+
+/* --- BOTÕES (CTAs) --- */
+.cta-primary, .cta-primary-small, .cta-primary-center, .cta-primary-header {
+    background-color: var(--accent-orange); /* Laranja Vibrante para todos os CTAs principais */
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+}
+.cta-primary-small { padding: 8px 15px; font-size: 0.9em; }
+.cta-primary-center { margin: 40px auto 0; display: block; width: fit-content; }
+.cta-outline {
+    background: none;
+    border: 2px solid white;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-left: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.cta-outline:hover {
+    background-color: var(--secondary-blue); /* Fundo preenche com Medium Blue (#27708C) */
+    border-color: var(--secondary-blue); /* Borda fica Medium Blue */
+    color: white; /* Cor do texto permanece branca */
+}
+
+.cta-primary-header {
+    padding: 10px 20px;
+}
+
+.cta-primary:hover, .cta-primary-small:hover, .cta-primary-center:hover, .cta-primary-header:hover {
+    background-color: #D12A04; /* Tonalidade mais escura de #F23005 para hover */
+}
+
+/* --- HEADER (FIXO E BRANCO) --- */
+.main-header { 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    position: fixed; 
+    width: 100%; 
+    top: 0; 
+    z-index: 1000; 
+    background-color: white; 
+    min-height: 85px; 
+    transition: background-color 0.4s ease, box-shadow 0.4s ease; 
+}
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0; 
+    padding-left: 150px; 
+}
+.logo-img { 
+    width: 120px; 
+    height: auto;
+    position: absolute; 
+    top: 57%; 
+    transform: translateY(-50%); 
+    left: 5%; 
+} 
+.main-nav a { 
+    margin-left: 25px; 
+    text-decoration: none; 
+    color: var(--text-color-dark); /* Texto do menu em Very Dark Gray */
+    font-weight: 500;
+    position: relative; 
+    padding-bottom: 5px; 
+}
+
+/* Efeito de Hover no Menu (Linha Animada) */
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0; 
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-blue); /* Linha em Deep Navy Blue */
+    transition: width 0.3s ease-in-out; 
+}
+
+.main-nav a:hover::after {
+    width: 100%; 
+}
+
+.main-nav a.active-link {
+    color: var(--primary-blue); 
+    font-weight: 700;
+}
+.main-nav a.active-link::after {
+    width: 100%; 
+}
+
+.menu-toggle { display: none; } /* CORREÇÃO: OCULTA O BOTÃO NO DESKTOP */
+
+
+/* Ajuste o conteúdo principal para não ser escondido pelo header fixo */
+main {
+    padding-top: 85px; 
+}
+
+
+/* --- SEÇÃO HERO --- */
+.hero-section {
+    background-color: var(--bg-dark); /* Fundo em Very Dark Gray */
+    background-image: url('placeholder-diesel.jpg'); 
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 120px 0 100px;
+}
+.hero-layout { text-align: left; max-width: 800px; }
+.hero-text h1 { margin-bottom: 20px; }
+.hero-text p { margin-bottom: 40px; font-size: 1.15rem; }
+
+/* --- SEÇÃO PILARES --- */
+.pilares-section { 
+    padding: 50px 0; 
+    background-color: var(--bg-light); 
+    border-bottom: 5px solid var(--accent-orange); /* Linha de destaque em Laranja Vibrante */
+}
+.pilares-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    text-align: center;
+}
+.pilares-card { max-width: 300px; }
+.pilares-card .icon { color: var(--primary-blue); display: block; margin-bottom: 10px; } /* Ícones em Deep Navy Blue */
+.pilares-card .icon { font-size: 3rem; }
+
+/* --- SEÇÃO SOBRE NÓS / ATUAÇÃO --- */
+/* --- SEÇÃO SOBRE NÓS / ATUAÇÃO --- */
+.about-section { 
+    padding: 80px 0; 
+    background-color: #0f374a;
+    color: white; 
+    
+    /* Garante que a seção ocupe a altura total da tela visível */
+    min-height: calc(100vh - 85px); 
+    
+    /* Adiciona alinhamento vertical para o conteúdo ficar centralizado (opcional) */
+    display: flex; /* REMOVA ISSO SE ESTIVER DENTRO DO SEU CSS */
+    align-items: center; /* REMOVA ISSO SE ESTIVER DENTRO DO SEU CSS */
+}
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+.about-content h2 { 
+    text-align: left; 
+    margin-bottom: 20px; 
+    color: white; /* Força o H2 a ser branco no fundo azul */
+    font-weight: 700;
+}
+.intro-text { 
+    font-size: 1.1em; 
+    font-weight: 600; 
+    margin-bottom: 25px; 
+    color: white; /* CORREÇÃO: Força o texto introdutório a ser branco para contraste */
+}
+.metas-grid {
+    display: flex;
+    justify-content: space-between;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.meta-item span { font-size: 2em; font-weight: 900; color: var(--accent-orange); display: block; } /* Números em Laranja Vibrante */
+.about-image-placeholder { background-color: #ddd; height: 350px; border-radius: 8px; }
+
+/* --- SEÇÃO SERVIÇOS --- */
+.services-section { 
+    background-color: var(--accent-orange); /* NOVO: Fundo Laranja */
+    padding: 80px 0; 
+    color: white; /* Texto branco para alto contraste */
+}
+.services-section h2 {
+    color: white; /* Título também branco */
+}
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.service-card {
+    background-color:#0f374a; /* Cartões transparentes claros */
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Sombra mais visível no fundo escuro */
+}
+.service-card h3 { 
+    margin: 15px 0; 
+    color: white; /* Títulos dos cards em branco */
+}
+
+/* Estilo para Títulos com Linha de Destaque */
+/* Estilo para Títulos com Linha de Destaque */
+.section-title-line {
+    position: relative; /* Define o contexto para o pseudoelemento ::after */
+    padding-bottom: 15px; /* Adiciona espaço abaixo do texto para a linha */
+}
+
+.section-title-line::after {
+    content: ''; /* Essencial para que o pseudoelemento seja exibido */
+    display: block;
+    width: 600px; /* NOVO: Linha maior */
+    height: 4px; /* Espessura da linha */
+    background-color: var(--primary-blue); /* Cor da linha (Azul Marinho) */
+    position: absolute;
+    bottom: 0;
+    left: 50%; /* Começa no centro */
+    transform: translateX(-50%); /* Move 50% para trás para centralizar perfeitamente */
+}
+
+/* **AJUSTE ESSENCIAL:** Cor da linha na seção Laranja */
+/* A cor da linha deve ser branca ou azul para contraste */
+.services-section .section-title-line::after {
+    background-color: white; /* Linha Branca para contraste no fundo Laranja */
+}
+
+.cta-card { 
+    background-color: white; /* NOVO: Botão branco */
+    color: #0f374a; /* NOVO: Texto do botão laranja */
+    padding: 10px 20px; 
+    text-decoration: none; 
+    border-radius: 4px; 
+    display: inline-block; 
+    margin-top: 15px; 
+    font-weight: bold;
+    transition: 0.4s;
+}
+
+.cta-card:hover {
+    background-color: var(--accent-orange); /* Fundo escuro (preto/cinza escuro) */
+    color: white; /* Texto branco */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); /* Adiciona uma pequena sombra para profundidade */
+}
+
+.icon-placeholder {
+    font-size: 2.5rem;
+    color: white; /* Ícones em branco */
+    display: inline-block;
+}
+
+/* --- SEÇÃO PRODUTOS --- */
+.products-section { padding: 80px 0; }
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+.product-card {
+    border: 1px solid #eee;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+/* CORREÇÃO: Estilo para as imagens dos produtos que garante o tamanho do card */
+.product-card img.product-image { 
+    width: 100%; /* Ocupa a largura total do card */
+    height: 180px; /* Altura fixa para todos os cards (igual ao placeholder) */
+    object-fit: cover; /* Garante que a imagem preencha a área sem distorção, cortando as bordas se necessário */
+    margin-bottom: 15px; 
+    border-radius: 4px; 
+}
+
+/* O antigo .product-image-placeholder não é mais necessário e foi removido/mantido inativo */
+
+.cta-primary-small { margin-top: 15px; }
+
+/* --- SEÇÃO CONTATO --- */
+.contact-section { 
+    background-color: var(--primary-blue); 
+    padding: 80px 0; 
+    color: white; 
+}
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+.contact-focus h2 { 
+    color: white; 
+    text-align: left; 
+    font-size: 2.2rem;
+}
+.contact-focus p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+/* Estilos para os links sociais com ícones */
+.social-links {
+    margin-top: 20px;
+    text-align: center; 
+    display: flex;
+    justify-content: center;
+    gap: 15px; 
+}
+.social-links a {
+    color: white; 
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 18px; 
+    border-radius: 4px;
+    background-color: var(--secondary-blue); 
+    transition: background-color 0.3s ease, color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+}
+.social-links a:hover {
+    background-color: var(--accent-orange); 
+    color: white; 
+}
+.social-links a i {
+    font-size: 1.2em;
+}
+
+
+.contact-info-area h4 {
+    border-bottom: 2px solid var(--accent-orange);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    color: white;
+}
+.contact-info-area p { margin-bottom: 10px; }
+.map-placeholder { height: 180px; background-color: #fff; border-radius: 4px; margin-top: 15px; }
+
+/* --- RODAPÉ --- */
+.main-footer { background-color: var(--bg-dark); color: #ccc; padding: 40px 0 10px; } /* Fundo em Very Dark Gray */
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-bottom: 30px;
+}
+.logo-footer { 
+    height: 60px; /* Ajustado para 60px */
+    filter: brightness(0) invert(1); 
+    margin-bottom: 10px; 
+    margin-right: auto; 
+}
+
+/* Garante que o conteúdo dentro da div fique bem organizado */
+.footer-logo-info { 
+    max-width: 300px; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alinha o conteúdo à esquerda */
+}
+
+/* Estilo do parágrafo */
+.footer-logo-info p {
+    margin-top: 5px;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+.footer-nav-links h4, .footer-nav-legal h4 { border-bottom: 2px solid var(--accent-orange); padding-bottom: 5px; margin-bottom: 15px; color: white; }
+.footer-nav-links ul, .footer-nav-legal ul { list-style: none; }
+.footer-nav-links a, .footer-nav-legal a { color: #ccc; text-decoration: none; display: block; margin-bottom: 8px; }
+.copyright { text-align: center; padding-top: 20px; border-top: 1px solid #333; font-size: 0.8em; }
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 992px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .about-content h2 { text-align: center; }
+    .about-image-placeholder { order: -1; } 
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .pilares-grid { flex-wrap: wrap; }
+    .pilares-card { max-width: 45%; margin-bottom: 20px; }
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+    
+    /* Configuração do Menu Mobile */
+    .main-nav { display: none; flex-direction: column; position: absolute; top: 85px; left: 0; width: 100%; background-color: white; z-index: 10; box-shadow: 0 4px 5px rgba(0,0,0,0.1); }
+    .main-nav.active { display: flex; }
+    .main-nav a { padding: 10px 20px; border-bottom: 1px solid #eee; margin-left: 0; }
+    .menu-toggle { display: block; font-size: 1.5rem; background: none; border: none; cursor: pointer; color: var(--primary-blue); } 
+    
+    /* Ajustes do Header Fixo no Mobile */
+    .header-content { padding-left: 20px; } 
+    .logo-img { left: 5%; }
+    
+    .hero-ctas a { margin-left: 0; margin-bottom: 15px; display: block; text-align: center; }
+    .products-grid { grid-template-columns: 1fr; }
+    .footer-content { flex-direction: column; gap: 30px; }
+
+    .contact-grid { 
+        grid-template-columns: 1fr; 
+    }
+    .contact-focus h2, .contact-focus p { 
+        text-align: center; 
+    }
+    .contact-ctas {
+        flex-direction: column; 
+    }
+}
